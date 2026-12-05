@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: telco
+    ports:
+      - "55432:5432"
+    volumes:
+      # Files run in alphabetical order on first start
+      - ./postgres:/docker-entrypoint-initdb.d:ro
+
+  surrealdb:
+    # Pin this to the exact version you tested, e.g. surrealdb/surrealdb:v4.x.y
+    image: surrealdb/surrealdb:latest
+    command: start --user root --pass root memory
+    ports:
+      - "8000:8000"
